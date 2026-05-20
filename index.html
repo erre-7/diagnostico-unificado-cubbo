@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Comercial — Cubbo BR × Cloud Humans</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand:#0741dd; --brand-dark:#042784; --brand-light:#D9E2F9; --brand-mid:#6A8DEA;
+  --ch-orange:#FF8C42; --ch-orange-light:#FFF5EE;
+  --green:#10B981; --green-light:#ECFDF5;
+  --amber:#F59E0B; --amber-light:#FFFBEB;
+  --blue:#3B82F6; --blue-light:#EFF6FF;
+  --purple:#8B5CF6; --purple-light:#F3EEFE;
+  --red:#EF4444;
+  --dark:#0d2900; --gray:#6B7280;
+  --gray-light:#FBFCF7; --gray-border:#E5E9DC;
+  --white:#FFFFFF; --text:#0e1a0a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--gray-light); color:var(--text); min-height:100vh; }
+.site-header { background:var(--white); border-bottom:1px solid var(--gray-border); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px; position:sticky; top:0; z-index:100; }
+.logos { display:flex; align-items:center; gap:1.25rem; }
+.logo-client { display:flex; align-items:center; gap:0.5rem; }
+.logo-client .name { font-size:1.5rem; font-weight:700; color:var(--brand); letter-spacing:-0.04em; font-family:'DM Sans',sans-serif; text-transform:lowercase; }
+.logo-client img { height:36px; width:auto; max-width:160px; object-fit:contain; }
+.logo-sep { width:1px; height:24px; background:var(--gray-border); }
+.logo-ch img { height:32px; width:auto; display:block; }
+.header-badge { background:var(--brand-light); color:var(--brand-dark); font-size:0.75rem; font-weight:600; padding:0.3rem 0.75rem; border-radius:20px; letter-spacing:0.02em; }
+.nav-tabs { background:var(--white); border-bottom:1px solid var(--gray-border); display:flex; padding:0 2rem; overflow-x:auto; position:sticky; top:60px; z-index:90; }
+.nav-tab { padding:0.875rem 1.25rem; font-size:0.85rem; font-weight:500; color:var(--gray); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all 0.2s; background:none; border:none; font-family:'DM Sans',sans-serif; }
+.nav-tab:hover { color:var(--brand); }
+.nav-tab.active { color:var(--brand); border-bottom-color:var(--brand); font-weight:600; }
+.main { max-width:1100px; margin:0 auto; padding:2.5rem 2rem; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+.section-header { margin-bottom:2rem; }
+.section-title { font-size:1.5rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+.section-subtitle { font-size:0.875rem; color:var(--gray); margin-top:0.35rem; }
+.section-rule { width:32px; height:3px; background:var(--brand); border-radius:2px; margin-top:0.6rem; }
+
+.hero-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr 1fr; gap:1rem; margin-bottom:1rem; }
+.hero-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.4rem; position:relative; overflow:hidden; }
+.hero-card.featured { background:linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); border-color:transparent; }
+.hero-card .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.5rem; }
+.hero-card.featured .label { color:rgba(255,255,255,0.85); }
+.hero-card .value { font-size:1.9rem; font-weight:700; color:var(--text); letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+.hero-card.featured .value { color:white; font-size:2.2rem; }
+.hero-card .sub { font-size:0.75rem; color:var(--gray); margin-top:0.4rem; }
+.hero-card.featured .sub { color:rgba(255,255,255,0.85); }
+.accent-bar { position:absolute; bottom:0; left:0; height:3px; width:100%; background:var(--brand); border-radius:0 0 14px 14px; }
+.hero-card.featured .accent-bar { background:rgba(255,255,255,0.3); }
+
+.sc-sel-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.sc-sel-btn { padding:0.35rem 0.9rem; border-radius:20px; font-size:0.8rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; }
+.sc-sel-btn:hover { border-color:var(--brand); color:var(--brand); }
+.sc-sel-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.sc-sel-btn.custom { border-color:var(--brand); color:var(--brand-dark); }
+.sc-sel-btn.custom.active { background:var(--brand-dark); border-color:var(--brand-dark); }
+
+.tag-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+.tag-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; border-top:3px solid var(--brand); }
+.tag-card.orange { border-top-color:var(--ch-orange); }
+.tag-card.blue { border-top-color:var(--blue); }
+.tag-card.purple { border-top-color:var(--purple); }
+.tag-name { font-weight:700; font-size:0.95rem; color:var(--text); margin-bottom:0.25rem; }
+.tag-badge { display:inline-block; font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:6px; margin-bottom:0.75rem; background:var(--brand-light); color:var(--brand-dark); }
+.tag-card.orange .tag-badge { background:var(--ch-orange-light); color:var(--ch-orange); }
+.tag-card.blue .tag-badge { background:var(--blue-light); color:var(--blue); }
+.tag-card.purple .tag-badge { background:var(--purple-light); color:var(--purple); }
+.tag-desc { font-size:0.8rem; color:var(--gray); line-height:1.5; }
+.tag-pills { display:flex; gap:0.4rem; margin-top:0.75rem; flex-wrap:wrap; }
+.pill { font-size:0.68rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:4px; }
+.pill-brand { background:var(--brand-light); color:var(--brand-dark); }
+.pill-orange { background:var(--ch-orange-light); color:var(--ch-orange); }
+.pill-blue { background:var(--blue-light); color:var(--blue); }
+.pill-purple { background:var(--purple-light); color:var(--purple); }
+.info-box { background:var(--green-light); border-left:3px solid var(--green); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-top:1.5rem; font-size:0.875rem; color:var(--text); line-height:1.55; }
+.info-box strong { color:var(--green); }
+.brand-info-box { background:var(--brand-light); border-left:3px solid var(--brand); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-bottom:2rem; font-size:0.85rem; color:var(--brand-dark); display:flex; align-items:center; gap:1rem; }
+
+.comp-section { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.75rem; }
+.comp-title { font-size:1rem; font-weight:700; margin-bottom:0.25rem; }
+.comp-sub { font-size:0.8rem; color:var(--gray); margin-bottom:1.5rem; }
+.bar-row { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px dashed var(--gray-border); }
+.bar-row:last-of-type { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+.bar-label { width:280px; flex-shrink:0; padding-top:0.15rem; }
+.bar-label .name { font-size:0.85rem; font-weight:600; color:var(--text); display:block; margin-bottom:0.2rem; line-height:1.3; }
+.bar-label .desc { font-size:0.72rem; color:var(--gray); line-height:1.45; display:block; }
+.bar-row .bar-track-wrap { flex:1; display:flex; align-items:center; gap:0.75rem; padding-top:0.25rem; flex-wrap:wrap; }
+.bar-track { flex:1; height:28px; background:var(--gray-light); border-radius:6px; overflow:hidden; min-width:120px; }
+.bar-fill { height:100%; border-radius:6px; display:flex; align-items:center; padding-left:0.75rem; transition:width .25s ease; }
+.bar-fill span { font-size:0.72rem; font-weight:600; color:white; white-space:nowrap; }
+.bar-pct { font-size:0.85rem; font-weight:700; color:var(--text); width:46px; text-align:right; }
+.bar-tag { font-size:0.7rem; font-weight:600; padding:0.15rem 0.5rem; border-radius:4px; width:96px; text-align:center; flex-shrink:0; }
+.bar-tag.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.bar-tag.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.bar-tag.visualizacao { background:var(--blue-light); color:var(--blue); }
+.bar-tag.n3 { background:var(--purple-light); color:var(--purple); }
+.bar-customize { display:flex; align-items:center; gap:0.5rem; }
+.bar-customize select { padding:0.25rem 0.4rem; font-size:0.7rem; border:1px solid var(--gray-border); border-radius:6px; background:white; font-family:'DM Sans',sans-serif; cursor:pointer; }
+.bar-customize input[type=range] { width:80px; accent-color:var(--brand); }
+.bar-customize .ret-pct { font-family:'DM Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--brand-dark); width:36px; text-align:right; }
+.switch-mini { position:relative; display:inline-block; width:32px; height:18px; }
+.switch-mini input { opacity:0; width:0; height:0; }
+.switch-mini span { position:absolute; cursor:pointer; inset:0; background:#cbd0bf; border-radius:18px; transition:.2s; }
+.switch-mini span::before { content:""; position:absolute; height:14px; width:14px; left:2px; top:2px; background:white; border-radius:50%; transition:.2s; }
+.switch-mini input:checked + span { background:var(--brand); }
+.switch-mini input:checked + span::before { transform:translateX(14px); }
+.bar-row.excluded { opacity:0.4; }
+.bar-row.excluded .bar-fill { background:#cbd0bf !important; }
+
+#comp-live-banner { display:none; background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 100%); color:white; padding:1.25rem 1.75rem; border-radius:14px; margin-bottom:1rem; box-shadow:0 6px 20px rgba(0,0,0,0.15); position:sticky; top:108px; z-index:50; }
+#comp-live-banner .live-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+#comp-live-banner .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; margin-bottom:0.2rem; }
+#comp-live-banner .num-row { display:flex; align-items:baseline; gap:0.6rem; }
+#comp-live-banner .live-num { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+#comp-live-banner .delta { font-size:0.85rem; opacity:0.85; }
+#comp-live-banner .help { font-size:0.78rem; opacity:0.9; line-height:1.5; max-width:340px; }
+
+.mode-toggle { display:inline-flex; background:var(--white); border:1px solid var(--gray-border); border-radius:10px; padding:3px; margin-bottom:1.25rem; }
+.mode-toggle button { padding:0.45rem 1rem; font-size:0.8rem; font-weight:600; border:none; background:transparent; color:var(--gray); border-radius:8px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.mode-toggle button.active { background:var(--brand); color:white; }
+
+.impact-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.impact-card.highlight { border-color:var(--brand); }
+.impact-label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.75rem; }
+.impact-compare { display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem; }
+.impact-before, .impact-after { text-align:center; flex:1; }
+.impact-arrow { font-size:1.2rem; color:var(--brand); }
+.impact-val { font-size:1.6rem; font-weight:800; font-family:'DM Mono',monospace; letter-spacing:-0.03em; line-height:1; }
+.impact-val.before { color:var(--gray); }
+.impact-val.after { color:var(--green); }
+.impact-sub { font-size:0.72rem; color:var(--gray); margin-top:0.3rem; }
+.impact-delta { font-size:0.78rem; font-weight:700; background:var(--green-light); color:var(--green); padding:0.25rem 0.65rem; border-radius:20px; display:inline-block; }
+.metrics-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem; }
+.scale-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+.scale-card { background:var(--gray-light); border-radius:12px; padding:1.25rem; text-align:center; }
+.scale-card.featured { background:var(--brand-light); border:1.5px solid var(--brand-mid); }
+.scale-val { font-family:'DM Mono',monospace; font-size:1.8rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; }
+.scale-label { font-size:0.78rem; color:var(--gray); margin-top:0.3rem; line-height:1.4; }
+.time-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.time-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; }
+.time-icon { font-size:1.4rem; margin-bottom:0.5rem; }
+.time-title { font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:0.3rem; }
+.time-desc { font-size:0.78rem; color:var(--gray); line-height:1.45; }
+.op-control { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.op-control label { font-size:0.78rem; font-weight:500; color:var(--gray); width:140px; }
+.ctrl-btn { width:32px; height:32px; border-radius:50%; border:2px solid var(--brand); background:white; color:var(--brand); font-size:1.1rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; }
+.ctrl-btn:hover { background:var(--brand); color:white; }
+.ctrl-val-op { font-size:1.2rem; font-weight:700; color:var(--brand); min-width:4rem; text-align:center; font-family:'DM Mono',monospace; }
+
+.methods-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+.method-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; overflow:hidden; }
+.method-head { background:var(--brand); color:white; padding:0.875rem 1rem; font-weight:700; font-size:0.9rem; }
+.method-body { padding:1rem; }
+.method-desc { font-size:0.8rem; color:var(--gray); margin-bottom:0.875rem; line-height:1.5; font-weight:500; text-align:center; }
+.vant { font-size:0.78rem; color:var(--green); font-weight:600; margin-bottom:0.2rem; }
+.method-text { font-size:0.76rem; color:var(--gray); line-height:1.45; }
+
+.audit-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+.ticket-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; overflow:hidden; }
+.ticket-head { padding:0.875rem 1.25rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--gray-border); background:var(--gray-light); }
+.ticket-tag-label { font-size:0.72rem; font-weight:700; font-family:'DM Mono',monospace; color:var(--gray); letter-spacing:0.02em; }
+.ticket-badge { font-size:0.68rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:20px; white-space:nowrap; }
+.ticket-badge.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.ticket-badge.visualizacao { background:var(--blue-light); color:var(--blue); }
+.ticket-badge.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.ticket-badge.n3 { background:var(--purple-light); color:var(--purple); }
+.ticket-body { padding:1.25rem; }
+.ticket-chat { margin-bottom:1rem; }
+.msg-bubble { font-size:0.8rem; line-height:1.55; padding:0.6rem 0.85rem; border-radius:12px 12px 12px 4px; background:#f0f2f5; color:var(--text); display:inline-block; max-width:100%; }
+.msg-bubble.agent { background:var(--brand-light); color:var(--brand-dark); border-radius:12px 12px 4px 12px; margin-top:0.4rem; }
+.msg-who { font-size:0.65rem; color:var(--gray); margin-top:0.25rem; }
+.ticket-why { background:var(--gray-light); border-radius:8px; padding:0.75rem 1rem; font-size:0.78rem; color:var(--gray); line-height:1.55; border-left:3px solid var(--brand); }
+.ticket-why strong { color:var(--brand-dark); }
+.audit-filter-bar { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1.25rem; }
+.audit-filter-bar .filter-label { font-size:0.78rem; font-weight:600; color:var(--gray); margin-right:0.25rem; }
+.filter-btn { padding:0.3rem 0.85rem; border-radius:20px; font-size:0.78rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; white-space:nowrap; }
+.filter-btn:hover { border-color:var(--brand); color:var(--brand); }
+.filter-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.edicao.active { background:var(--ch-orange); border-color:var(--ch-orange); color:white; }
+.filter-btn.viz.active { background:var(--blue); border-color:var(--blue); color:white; }
+.filter-btn.cont.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.n3.active { background:var(--purple); border-color:var(--purple); color:white; }
+.audit-count { font-size:0.78rem; color:var(--gray); margin-left:auto; }
+.ticket-card.hidden { display:none; }
+
+.roi-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:1.25rem; }
+.roi-input { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.roi-input h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:1rem; }
+.roi-field { margin-bottom:1rem; }
+.roi-field label { display:block; font-size:0.78rem; font-weight:500; color:var(--text); margin-bottom:0.35rem; }
+.roi-field input { width:100%; padding:0.55rem 0.75rem; font-family:'DM Sans',sans-serif; font-size:0.9rem; border:1px solid var(--gray-border); border-radius:8px; background:white; color:var(--text); }
+.roi-output { background:linear-gradient(135deg,var(--dark) 0%,#1f3d10 100%); color:white; border-radius:14px; padding:1.75rem; }
+.roi-output h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); margin-bottom:0.5rem; }
+.roi-period { display:inline-flex; background:rgba(255,255,255,0.08); border-radius:8px; padding:3px; margin-bottom:1.25rem; }
+.roi-period button { padding:0.35rem 0.85rem; font-size:0.75rem; font-weight:600; border:none; background:transparent; color:rgba(255,255,255,0.7); border-radius:6px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.roi-period button.active { background:var(--brand); color:white; }
+.roi-result { background:rgba(255,255,255,0.08); border-radius:10px; padding:1rem 1.25rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center; }
+.roi-result.feat { background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.3); }
+.roi-result .lbl { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); display:block; margin-bottom:0.2rem; }
+.roi-result .desc { font-size:0.7rem; color:rgba(255,255,255,0.7); }
+.roi-result .val { font-family:'DM Mono',monospace; font-size:1.4rem; font-weight:700; color:white; }
+.roi-result.feat .val { color:var(--brand); font-size:1.6rem; }
+
+@media(max-width:768px) {
+  .hero-grid { grid-template-columns:1fr 1fr; }
+  .tag-grid { grid-template-columns:1fr; }
+  .methods-grid { grid-template-columns:1fr 1fr; }
+  .bar-label { width:130px; font-size:0.72rem; }
+  .audit-grid { grid-template-columns:1fr; }
+  .metrics-grid { grid-template-columns:1fr; }
+  .roi-grid { grid-template-columns:1fr; }
+}
+
+.country-toggle { display:flex; gap:0.4rem; }
+.country-pill { padding:0.4rem 0.8rem; font-size:0.7rem; font-weight:600; border-radius:8px; border:1.5px solid var(--gray-border); color:var(--gray); text-decoration:none; transition:all 0.15s; font-family:'DM Sans',sans-serif; cursor:pointer; }
+.country-pill:hover { border-color:var(--brand); color:var(--brand); }
+.country-pill.active { background:var(--brand); border-color:var(--brand); color:white; cursor:default; }
+
+.logo-ch svg { height:36px; width:auto; display:block; }
+.logo-ch img { height:32px; width:auto; display:block; }</style>
+</head>
+<body><header class="site-header">
+<div class="logos">
+<div class="logo-client"><img src="data:image/png;base64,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" alt="Cubbo BR"></div>
+<div class="logo-sep"></div>
+<div class="logo-ch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" aria-label="Cloud Humans"><circle cx="24" cy="32" r="20" fill="#FFD4B8"/><circle cx="44" cy="50" r="20" fill="#FF8C42"/><text x="74" y="38" font-family="'DM Sans',sans-serif" font-weight="700" font-size="28" fill="#0e1a0a" letter-spacing="-0.03em">cloud</text><text x="74" y="68" font-family="'DM Sans',sans-serif" font-weight="700" font-size="28" fill="#0e1a0a" letter-spacing="-0.03em">humans</text></svg></div>
+</div>
+<div style="display:flex;align-items:center;gap:0.75rem;"><div class="country-toggle">
+<button class="country-pill active" data-country="BR" onclick="setCountry('BR')">🇧🇷 BR · 582</button>
+<button class="country-pill" data-country="MX" onclick="setCountry('MX')">🇲🇽 MX · 1.959</button>
+<button class="country-pill" data-country="Consolidado" onclick="setCountry('Consolidado')">🌎 Consolidado · 2.541</button>
+</div><div class="header-badge">Diagnóstico Comercial · 582 conversas analisadas</div></div>
+</header><nav class="nav-tabs">
+<button class="nav-tab active" onclick="showTab('visao-geral',this)">Visão geral</button>
+<button class="nav-tab" onclick="showTab('composicao',this)">Composição da base</button>
+<button class="nav-tab" onclick="showTab('impacto',this)">Impacto operacional</button>
+<button class="nav-tab" onclick="showTab('operacao',this)">Alinhamento operacional</button>
+<button class="nav-tab" onclick="showTab('auditoria',this)">Amostras de auditoria</button>
+<button class="nav-tab" onclick="showTab('comparativo',this)" style="background:linear-gradient(90deg,#FF8C42,#0741dd);color:white;border-radius:6px 6px 0 0;margin-left:0.5rem;font-weight:700">📊 Comparativo BR × MX</button>
+</nav><main class="main">
+<div id="visao-geral" class="tab-content active">
+<div class="section-header">
+<div class="section-title" id="main-title">Diagnóstico Comercial — Cubbo BR</div>
+<div class="section-subtitle" id="main-subtitle">582 conversas analisadas · 6 macro-temas consolidados · 13 mar – 12 mai 2026 (60 dias)</div>
+<div class="section-rule"></div>
+</div>
+
+<div class="sc-sel-row">
+<span style="font-size:0.8rem;font-weight:600;color:var(--gray)">Cenário:</span>
+<button class="sc-sel-btn" id="sel-Conservador" onclick="setHeroScenario('Conservador')">Conservador</button>
+<button class="sc-sel-btn active" id="sel-Realista" onclick="setHeroScenario('Realista')">Realista</button>
+<button class="sc-sel-btn" id="sel-Otimista" onclick="setHeroScenario('Otimista')">Otimista</button>
+<span style="width:1px;height:20px;background:var(--gray-border);margin:0 0.25rem"></span>
+<button class="sc-sel-btn custom" id="sel-Customizado" onclick="setHeroScenario('Customizado')">Customizado</button>
+<span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">↳ ajuste por tema na aba Composição</span>
+</div>
+
+<div class="hero-grid">
+<div class="hero-card featured">
+<div class="label">Teto de automação</div>
+<div class="value" id="hero-teto">77%</div>
+<div class="sub" id="hero-teto-sub">Cenário Realista</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Tickets analisados</div>
+<div class="value" id="card-tickets-total">582</div>
+<div class="sub" id="card-tickets-sub">6 temas · canal Email B2B</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Conteúdo</div>
+<div class="value" style="color:#0741dd" id="card-cont-pct">10%</div>
+<div class="sub"><span id="card-cont-n">59</span> tickets · <span style="font-weight:700;color:#0741dd">teto 100%</span></div>
+<div class="accent-bar" style="background:#0741dd"></div>
+</div>
+<div class="hero-card">
+<div class="label">Edição</div>
+<div class="value" style="color:#FF8C42" id="card-edi-pct">2%</div>
+<div class="sub"><span id="card-edi-n">11</span> tickets · <span style="font-weight:700;color:#FF8C42">teto 55%</span></div>
+<div class="accent-bar" style="background:#FF8C42"></div>
+</div>
+<div class="hero-card">
+<div class="label">Visualização</div>
+<div class="value" style="color:#3B82F6" id="card-viz-pct">88%</div>
+<div class="sub"><span id="card-viz-n">512</span> tickets · <span style="font-weight:700;color:#3B82F6">teto 65%</span></div>
+<div class="accent-bar" style="background:#3B82F6"></div>
+</div>
+<div class="hero-card" style="border:2px solid #8B5CF6;background:#F3EEFE">
+<div class="label" style="color:#8B5CF6">⚠ Humano obrigatório</div>
+<div class="value" style="color:#8B5CF6" id="card-n3-pct">0.0%</div>
+<div class="sub" style="color:#8B5CF6;font-weight:600"><span id="card-n3-n">0</span> tickets · escalonamento</div>
+<div class="accent-bar" style="background:#8B5CF6"></div>
+</div>
+</div>
+
+<div class="brand-info-box">
+<span style="font-size:1.2rem">📋</span>
+<div>
+<strong>Sobre a análise:</strong> Cubbo BR — fulfillment B2B para e-commerce no Brasil; canal analisado: email (suporte@cubbo.com). Coleta sanitizada (PII removida), filtro de ruído pré-classificação, clustering em macro-temas via embeddings + classificação na taxonomia de 5 classes da Cloud Humans.
+</div>
+</div>
+
+<div class="section-header">
+<div class="section-title" style="font-size:1.15rem">Como classificamos os tickets</div>
+<div class="section-rule"></div>
+</div>
+<div class="tag-grid">
+<div class="tag-card"><div class="tag-name">Conteúdo</div><div class="tag-badge">100% nos 3 cenários</div><div class="tag-desc">FAQ pura — base de conhecimento resolve. "Como funciona", "qual o prazo", "o que é".</div><div class="tag-pills"><span class="pill pill-brand">Cons. 100%</span><span class="pill pill-brand">Real. 100%</span><span class="pill pill-brand">Otim. 100%</span></div></div>
+<div class="tag-card orange"><div class="tag-name">Edição</div><div class="tag-badge" style="background:var(--ch-orange-light);color:var(--ch-orange)">40% → 55% → 75%</div><div class="tag-desc">Exige escrita via API — cancelar, alterar cadastro, resetar senha. Teto cresce com integrações.</div><div class="tag-pills"><span class="pill pill-orange">Cons. 40%</span><span class="pill pill-orange">Real. 55%</span><span class="pill pill-orange">Otim. 75%</span></div></div>
+<div class="tag-card blue"><div class="tag-name">Visualização</div><div class="tag-badge" style="background:var(--blue-light);color:var(--blue)">60% → 75% → 85%</div><div class="tag-desc">Consulta read-only — status, rastreio, "onde está meu pedido". Integração de leitura resolve.</div><div class="tag-pills"><span class="pill pill-blue">Cons. 60%</span><span class="pill pill-blue">Real. 75%</span><span class="pill pill-blue">Otim. 85%</span></div></div>
+<div class="tag-card purple"><div class="tag-name">Escalonado N3</div><div class="tag-badge" style="background:var(--purple-light);color:var(--purple)">0% nos 3 cenários</div><div class="tag-desc">Humano sempre — negociação B2B, jurídico, contexto ambíguo. Handoff direto para o time.</div><div class="tag-pills"><span class="pill pill-purple">Cons. 0%</span><span class="pill pill-purple">Real. 0%</span><span class="pill pill-purple">Otim. 0%</span></div></div>
+</div>
+
+<div class="info-box">
+<strong>✓ Contexto Cubbo BR:</strong> 10% Conteúdo · 4% Edição · 86% Visualização · 0.0% N3. <em>Acompanhamento de pedidos</em> concentra 86.3% do volume; top-3 somam 95.1%. Teto de automação: <strong>64% conservador</strong> a <strong>86% otimista</strong>.
+</div>
+</div><div id="composicao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Composição da base de suporte</div>
+<div class="section-subtitle">6 macro-temas consolidados · 582 tickets · ordenado por volume</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setCompMode('view',this)">Visualização padrão</button>
+<button onclick="setCompMode('custom',this)">Modo Customizado</button>
+</div>
+<div id="comp-live-banner">
+<div class="live-row">
+<div>
+<div class="label">⚡ Teto Customizado (ao vivo)</div>
+<div class="num-row">
+<span class="live-num" id="live-teto">77%</span>
+<span class="delta" id="live-delta">vs. Realista padrão</span>
+</div>
+</div>
+<div class="help">Mexa os controles abaixo e veja o teto recalcular em tempo real. O mesmo número aparece na aba <strong>Visão Geral</strong>.</div>
+</div>
+</div>
+<div class="comp-section">
+<div class="comp-title">Principais temas — Cubbo BR</div>
+<div class="comp-sub">No modo Customizado: ajuste automatizar / classe / retenção por tema e o teto recalcula em tempo real.</div>
+<div id="comp-bar-rows-container"></div></div>
+</div><div id="impacto" class="tab-content">
+<div class="section-header">
+<div class="section-title">Impacto operacional</div>
+<div class="section-subtitle">Calculadora dinâmica baseada no cenário selecionado</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setImpactMode('qual',this)">Impacto qualitativo</button>
+<button onclick="setImpactMode('roi',this)">Modo ROI</button>
+</div>
+<div id="impact-qual">
+<div class="op-control">
+<label>Tickets/mês</label>
+<button class="ctrl-btn" onclick="changeOp('vol',-500)">−</button>
+<span class="ctrl-val-op" id="op-vol">1,500</span>
+<button class="ctrl-btn" onclick="changeOp('vol',500)">+</button>
+</div>
+<div class="op-control">
+<label>1ª resposta (h)</label>
+<button class="ctrl-btn" onclick="changeOp('ttr',-1)">−</button>
+<span class="ctrl-val-op" id="op-ttr">24</span>
+<button class="ctrl-btn" onclick="changeOp('ttr',1)">+</button>
+</div>
+<div class="op-control">
+<label>Resolução (h)</label>
+<button class="ctrl-btn" onclick="changeOp('trt',-1)">−</button>
+<span class="ctrl-val-op" id="op-trt">48</span>
+<button class="ctrl-btn" onclick="changeOp('trt',1)">+</button>
+</div>
+<div class="op-control">
+<label>CSAT atual (%)</label>
+<button class="ctrl-btn" onclick="changeOp('csat',-2)">−</button>
+<span class="ctrl-val-op" id="op-csat">80</span>
+<button class="ctrl-btn" onclick="changeOp('csat',2)">+</button>
+</div>
+<div class="metrics-grid" id="metricsGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">📈 Capacidade de escalar</div>
+<div class="scale-grid" id="scaleGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">⏱️ Tempo do time liberado</div>
+<div class="time-grid" id="timeGrid"></div>
+</div>
+<div id="impact-roi" style="display:none">
+<div class="roi-grid">
+<div class="roi-input">
+<h4>Inputs</h4>
+<div class="roi-field"><label>Volume mensal de tickets</label><input type="number" id="roi-vol" value="1500"></div>
+<div class="roi-field"><label>Custo por ticket resolvido (R$)</label><input type="text" id="roi-price"><div style="font-size:0.7rem;color:var(--gray);margin-top:0.3rem">Auto-calculado pela tabela de preços ClaudIA conforme volume. Você pode editar.</div></div>
+<div class="roi-field"><label>Custo de setup (R$)</label><input type="number" id="roi-setup" value="40000"></div>
+<div class="roi-field"><label>Teto aplicado</label><input type="text" id="roi-teto" readonly style="background:var(--gray-light)"></div>
+</div>
+<div class="roi-output">
+<h4>Resultados</h4>
+<div class="roi-period"><button class="active" onclick="setRoiPeriod('mes',this)">Por mês</button><button onclick="setRoiPeriod('ano',this)">Por ano</button></div>
+<div class="roi-result feat"><div><span class="lbl">Tickets resolvidos pela ClaudIA</span><span class="desc">com base no teto aplicado</span></div><span class="val" id="roi-resolvidos">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo variável da ClaudIA</span><span class="desc">tickets × preço/ticket</span></div><span class="val" id="roi-custo">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo por ticket resolvido</span><span class="desc">incluindo amortização de setup (12m)</span></div><span class="val" id="roi-cpt">—</span></div>
+<div class="roi-result"><div><span class="lbl">Tickets residuais (humanos)</span><span class="desc">complexidade alta / N3</span></div><span class="val" id="roi-residual">—</span></div>
+</div>
+</div>
+</div>
+</div><div id="operacao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Alinhamento operacional</div>
+<div class="section-subtitle">Como construir a base de conhecimento da ClaudIA pra Cubbo BR</div>
+<div class="section-rule"></div>
+</div>
+<div class="methods-grid">
+<div class="method-card"><div class="method-head">📋 Diagnóstico → IDS</div><div class="method-body"><div class="method-desc">O próprio output deste relatório vira a primeira leva de IDS</div><div class="vant">✓ Cobertura imediata</div><div class="method-text">Os conteúdos canônicos gerados aqui (perguntas + respostas) são importados direto pra base. Top temas cobertos no dia 1.</div></div></div>
+<div class="method-card"><div class="method-head">🔄 Conversas reais</div><div class="method-body"><div class="method-desc">Após go-live, monitoramento contínuo dos tickets que a IA não resolveu</div><div class="vant">✓ Aprende com a operação</div><div class="method-text">Toda semana novas perguntas frequentes são incorporadas à IDS. A base evolui com o uso real.</div></div></div>
+<div class="method-card"><div class="method-head">📚 Base existente</div><div class="method-body"><div class="method-desc">FAQs, central de ajuda, manuais internos do cliente</div><div class="vant">✓ Reaproveitamento</div><div class="method-text">Importação e adaptação ao formato N1 da ClaudIA. Versão controlada, audit trail completo.</div></div></div>
+<div class="method-card"><div class="method-head">🛠️ Integrações API</div><div class="method-body"><div class="method-desc">Conectar ClaudIA aos sistemas internos do cliente</div><div class="vant">✓ Destrava Edição + Visualização</div><div class="method-text">APIs de consulta de status, escrita em cadastro, recuperação de senha. Sem integração: só Conteúdo automatiza (10% da base).</div></div></div>
+</div>
+</div><div id="auditoria" class="tab-content">
+<div id="audit-country-note" class="info-box" style="background:#FFFBEB;border-left:3px solid #F59E0B;margin-bottom:1rem;display:none">
+<strong>ℹ️ Amostras:</strong> as amostras abaixo são da operação <strong>BR</strong>. Para ver amostras de outras operações, troque o país no toggle do header — mas no momento amostras estão disponíveis apenas para Cubbo BR.
+</div>
+<div class="section-header">
+<div class="section-title">Amostras de auditoria</div>
+<div class="section-subtitle">Um ticket real por macro-tema · PII removida · 6 exemplos</div>
+<div class="section-rule"></div>
+</div>
+<div class="audit-filter-bar" id="auditFilterBar">
+<span class="filter-label">Filtrar:</span>
+<button class="filter-btn active" onclick="filterAudit('all',this)">Todos</button>
+<button class="filter-btn cont" onclick="filterAudit('classif-conteudo',this)">🟢 Conteúdo</button>
+<button class="filter-btn edicao" onclick="filterAudit('classif-edicao',this)">🟠 Edição</button>
+<button class="filter-btn viz" onclick="filterAudit('classif-visualizacao',this)">🔵 Visualização</button>
+<button class="filter-btn n3" onclick="filterAudit('classif-n3',this)">🟣 N3</button>
+<span class="audit-count" id="auditCount"></span>
+</div>
+<div class="audit-grid">
+<div class="ticket-card" data-classif="visualizacao" data-tag="tag0">
+<div class="ticket-head">
+<span class="ticket-tag-label">Acompanhamento de pedidos</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">O pedido está há dias com status &#x27;aguardando coleta&#x27; e já passou do prazo de entrega de 15 dias. Como prosseguir?</div>
+<div class="msg-bubble agent">Forneceu apenas um código de rastreamento (IMILE-6031926775562)</div>
+<div class="msg-who">502 tickets · 86.3% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Consultas sobre status, prazos, atrasos e problemas na entrega de pedidos que requerem verificação de dados atualizados do sistema.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag1">
+<div class="ticket-head">
+<span class="ticket-tag-label">Outros (long tail)</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">(sem amostra)</div>
+
+<div class="msg-who">38 tickets · 6.7% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> TAGs com volume baixo individual: Problemas CEP Entrega, Envio Full Preparação, Problemas Locker Correios, Status coleta retirada, Produtos em retorno, Nova etiqueta devolução, Acompanhar Status Solicitações, Reports e XMLs.... Mistura FAQ-resolvíveis com casos pontuais.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag2">
+<div class="ticket-head">
+<span class="ticket-tag-label">Gestão de Estoque e Divergências</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como proceder com produtos avariados e vencidos no depósito: como obter informações sobre tipo de avaria e fotos, como autorizar descarte de vencidos, e por que produtos com perdas por vencimento não aparecem no sistema para remoção</div>
+<div class="msg-bubble agent">O agente disse que vai recolher as informações com o time e trazer atualizações, mas não forneceu nenhuma orientação específica</div>
+<div class="msg-who">12 tickets · 2.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Procedimentos para resolver divergências, avarias e inconsistências no estoque, incluindo recontagens, cancelamentos e correções de inventário.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag3">
+<div class="ticket-head">
+<span class="ticket-tag-label">Problemas com entregas</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como proceder quando a caixinha mensal chega danificada/ensopada e com itens estragados?</div>
+<div class="msg-bubble agent">Forneceu apenas números de código de rastreamento</div>
+<div class="msg-who">11 tickets · 1.9% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Questões sobre produtos danificados, itens faltantes, errados ou atrasos na entrega de kits mensais.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag4">
+<div class="ticket-head">
+<span class="ticket-tag-label">Prazos de Remoção</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Qual é o prazo para processamento de uma remoção de código específica (#BHSBONE-REM) e se seria possível ter ela pronta até o primeiro horário do dia seguinte</div>
+<div class="msg-bubble agent">O agente disse que questionou o time sobre a possibilidade de fazer a remoção até amanhã e que aguardaria retorno para informar</div>
+<div class="msg-who">10 tickets · 1.7% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre prazos e processos relacionados à remoção de produtos, distrato e encerramento de operações.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag5">
+<div class="ticket-head">
+<span class="ticket-tag-label">Gestão de Notas Fiscais</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Qual é o procedimento para fazer a troca de notas fiscais quando há mudança de CNPJ?</div>
+<div class="msg-bubble agent">Encaminhou a solicitação para o time responsável e disse que retornaria com a informação</div>
+<div class="msg-who">9 tickets · 1.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Solicitações de correções, trocas e ajustes em notas fiscais já emitidas ou em processo de emissão.</div>
+</div>
+</div>
+</div>
+</div>
+<div id="comparativo" class="tab-content">
+<div class="section-header">
+<div class="section-title">Comparativo BR × MX</div>
+<div class="section-subtitle">Cubbo MX (1,959 tickets, WhatsApp) vs Cubbo BR (582 tickets sample, Email) · 60 dias</div>
+<div class="section-rule"></div>
+</div>
+
+<div style="background:linear-gradient(135deg,#0741dd 0%,#042784 100%);color:white;padding:2rem;border-radius:14px;margin-bottom:2rem">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+<div><div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;margin-bottom:0.4rem">🇲🇽 MX · WhatsApp B2C</div><div style="font-size:2rem;font-weight:700">76%</div><div style="font-size:0.85rem;opacity:0.85">Teto Realista · 1,959 tickets</div></div>
+<div><div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;margin-bottom:0.4rem">🇧🇷 BR · Email B2B</div><div style="font-size:2rem;font-weight:700">77%</div><div style="font-size:0.85rem;opacity:0.85">Teto Realista · 582 tickets sample</div></div>
+<div><div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;margin-bottom:0.4rem">🌎 Consolidado</div><div style="font-size:2rem;font-weight:700">76%</div><div style="font-size:0.85rem;opacity:0.85">Teto Realista · 2,541 tickets</div></div>
+</div>
+</div>
+
+<div class="info-box" style="background:var(--brand-light);border-left:3px solid var(--brand);margin-bottom:2rem">
+<strong>📌 Insight central:</strong> Apesar dos canais e audiências serem diferentes — MX é <strong>WhatsApp B2C</strong> (consumidor final) e BR é <strong>Email B2B</strong> (brand teams) — o teto de automação é praticamente idêntico (76% vs 77%). Ambas operações são dominadas por Visualização (rastreio/status). Implicação: o mesmo investimento em integrações de leitura resolve grande parte das duas bases.
+</div>
+
+<div class="comp-section" style="margin-bottom:2rem">
+<div class="comp-title">Distribuição por classe (taxonomia 5-classes)</div>
+<div class="comp-sub">% de tickets em cada operação · delta em pontos percentuais (BR vs MX)</div>
+<table style="width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.875rem">
+<thead><tr style="background:var(--gray-light);font-size:0.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.05em">
+<th style="padding:0.6rem;text-align:left">Classe</th><th style="padding:0.6rem;text-align:left">🇲🇽 MX</th><th style="padding:0.6rem;text-align:left">🇧🇷 BR</th><th style="padding:0.6rem;text-align:left">Δ (BR − MX)</th>
+</tr></thead>
+<tbody><tr><td style="padding:0.5rem;font-weight:600">🟢 Conteúdo</td>
+    <td style="padding:0.5rem"><span style="color:#0741dd;font-weight:700">5.9%</span> <span style="color:#6B7280;font-size:0.75rem">(116)</span></td>
+    <td style="padding:0.5rem"><span style="color:#10B981;font-weight:700">10.1%</span> <span style="color:#6B7280;font-size:0.75rem">(59)</span></td>
+    <td style="padding:0.5rem"><span style="color:#F59E0B;font-weight:700">+4.2pp</span></td></tr><tr><td style="padding:0.5rem;font-weight:600">🟠 Edição</td>
+    <td style="padding:0.5rem"><span style="color:#0741dd;font-weight:700">0.7%</span> <span style="color:#6B7280;font-size:0.75rem">(14)</span></td>
+    <td style="padding:0.5rem"><span style="color:#10B981;font-weight:700">3.6%</span> <span style="color:#6B7280;font-size:0.75rem">(21)</span></td>
+    <td style="padding:0.5rem"><span style="color:#10B981;font-weight:700">+2.9pp</span></td></tr><tr><td style="padding:0.5rem;font-weight:600">🔵 Visualização</td>
+    <td style="padding:0.5rem"><span style="color:#0741dd;font-weight:700">93.4%</span> <span style="color:#6B7280;font-size:0.75rem">(1829)</span></td>
+    <td style="padding:0.5rem"><span style="color:#10B981;font-weight:700">86.3%</span> <span style="color:#6B7280;font-size:0.75rem">(502)</span></td>
+    <td style="padding:0.5rem"><span style="color:#F59E0B;font-weight:700">-7.1pp</span></td></tr><tr><td style="padding:0.5rem;font-weight:600">🟣 Escalonado N3</td>
+    <td style="padding:0.5rem"><span style="color:#0741dd;font-weight:700">0.0%</span> <span style="color:#6B7280;font-size:0.75rem">(0)</span></td>
+    <td style="padding:0.5rem"><span style="color:#10B981;font-weight:700">0.0%</span> <span style="color:#6B7280;font-size:0.75rem">(0)</span></td>
+    <td style="padding:0.5rem"><span style="color:#10B981;font-weight:700">+0.0pp</span></td></tr></tbody></table>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:2rem">
+<div class="comp-section">
+<div class="comp-title">🇲🇽 Top 5 macro-temas MX</div>
+<div class="comp-sub">Canal WhatsApp · operação México · 1,959 tickets</div>
+<table style="width:100%;border-collapse:collapse;margin-top:0.75rem;font-size:0.85rem">
+<thead><tr style="font-size:0.65rem;color:var(--gray);text-transform:uppercase">
+<th style="padding:0.4rem">#</th><th style="padding:0.4rem;text-align:left">Tema</th><th style="padding:0.4rem">Classe</th><th style="padding:0.4rem;text-align:right">Tickets</th><th style="padding:0.4rem;text-align:right">%</th>
+</tr></thead>
+<tbody><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">1</td><td style="padding:0.4rem;font-weight:600">Rastreamento e Entrega</td><td style="padding:0.4rem"><span style="background:#3B82F61A;color:#3B82F6;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Visualização</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">1377</td><td style="padding:0.4rem;text-align:right;color:#6B7280">70.3%</td></tr><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">2</td><td style="padding:0.4rem;font-weight:600">Problemas de entrega</td><td style="padding:0.4rem"><span style="background:#3B82F61A;color:#3B82F6;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Visualização</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">348</td><td style="padding:0.4rem;text-align:right;color:#6B7280">17.8%</td></tr><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">3</td><td style="padding:0.4rem;font-weight:600">Outros (long tail)</td><td style="padding:0.4rem"><span style="background:#0741dd1A;color:#0741dd;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Conteúdo</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">85</td><td style="padding:0.4rem;text-align:right;color:#6B7280">5.8%</td></tr><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">4</td><td style="padding:0.4rem;font-weight:600">Rastreamento de Pedidos</td><td style="padding:0.4rem"><span style="background:#3B82F61A;color:#3B82F6;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Visualização</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">53</td><td style="padding:0.4rem;text-align:right;color:#6B7280">2.7%</td></tr><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">5</td><td style="padding:0.4rem;font-weight:600">Status Entrega Cartão</td><td style="padding:0.4rem"><span style="background:#3B82F61A;color:#3B82F6;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Visualização</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">43</td><td style="padding:0.4rem;text-align:right;color:#6B7280">2.2%</td></tr></tbody></table>
+</div>
+<div class="comp-section">
+<div class="comp-title">🇧🇷 Top 5 macro-temas BR</div>
+<div class="comp-sub">Canal Email · operação Brasil · 582 tickets sample</div>
+<table style="width:100%;border-collapse:collapse;margin-top:0.75rem;font-size:0.85rem">
+<thead><tr style="font-size:0.65rem;color:var(--gray);text-transform:uppercase">
+<th style="padding:0.4rem">#</th><th style="padding:0.4rem;text-align:left">Tema</th><th style="padding:0.4rem">Classe</th><th style="padding:0.4rem;text-align:right">Tickets</th><th style="padding:0.4rem;text-align:right">%</th>
+</tr></thead>
+<tbody><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">1</td><td style="padding:0.4rem;font-weight:600">Acompanhamento de pedidos</td><td style="padding:0.4rem"><span style="background:#3B82F61A;color:#3B82F6;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Visualização</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">502</td><td style="padding:0.4rem;text-align:right;color:#6B7280">86.3%</td></tr><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">2</td><td style="padding:0.4rem;font-weight:600">Outros (long tail)</td><td style="padding:0.4rem"><span style="background:#0741dd1A;color:#0741dd;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Conteúdo</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">38</td><td style="padding:0.4rem;text-align:right;color:#6B7280">6.7%</td></tr><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">3</td><td style="padding:0.4rem;font-weight:600">Gestão de Estoque e Divergências</td><td style="padding:0.4rem"><span style="background:#FF8C421A;color:#FF8C42;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Edição</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">12</td><td style="padding:0.4rem;text-align:right;color:#6B7280">2.1%</td></tr><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">4</td><td style="padding:0.4rem;font-weight:600">Problemas com entregas</td><td style="padding:0.4rem"><span style="background:#0741dd1A;color:#0741dd;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Conteúdo</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">11</td><td style="padding:0.4rem;text-align:right;color:#6B7280">1.9%</td></tr><tr><td style="padding:0.4rem;color:#6B7280;font-size:0.7rem">5</td><td style="padding:0.4rem;font-weight:600">Prazos de Remoção</td><td style="padding:0.4rem"><span style="background:#0741dd1A;color:#0741dd;font-size:0.65rem;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700">Conteúdo</span></td><td style="padding:0.4rem;text-align:right;font-weight:700">10</td><td style="padding:0.4rem;text-align:right;color:#6B7280">1.7%</td></tr></tbody></table>
+</div>
+</div>
+
+<div class="comp-section">
+<div class="comp-title">Diferenças operacionais a destacar</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1rem;font-size:0.875rem;line-height:1.55">
+<div>
+<div style="font-weight:700;color:#0741dd;margin-bottom:0.4rem">🇲🇽 Operação MX</div>
+<ul style="margin-left:1.25rem">
+<li><strong>Audiência B2C:</strong> consumidor final escreve no WhatsApp</li>
+<li><strong>Maior fragmentação:</strong> 10 macro-temas — distribuição mais espalhada</li>
+<li><strong>Pico em "Rastreamento e Entrega":</strong> 70% — variação granular do tema entrega</li>
+</ul>
+</div>
+<div>
+<div style="font-weight:700;color:#10B981;margin-bottom:0.4rem">🇧🇷 Operação BR</div>
+<ul style="margin-left:1.25rem">
+<li><strong>Audiência B2B:</strong> times de CS dos brands (mahta.bio, taglivros, csu.com.br) contatam Cubbo</li>
+<li><strong>Concentração maior:</strong> "Acompanhamento de pedidos" puxa 86% sozinho</li>
+<li><strong>Mais Edição (5% vs 1%):</strong> brands pedem ações no sistema (NF, devolução, estoque)</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="info-box" style="background:#FFF5EE;border-left:3px solid #FF8C42;margin-top:2rem">
+<strong>📍 Recomendação:</strong> A integração de leitura de status de pedido / rastreamento é a alavanca que resolve simultaneamente <strong>~80% do volume MX</strong> e <strong>~86% do volume BR</strong>. Priorizar essa integração tem ROI duplo no portfolio Cubbo. Diferença a tratar: BR exige interface em pt-BR com tom mais formal/profissional (B2B); MX é es-MX coloquial (B2C).
+</div>
+</div>
+</main><script id="data" type="application/json">{"BR": {"macros": [{"id": "tag0", "name": "Acompanhamento de pedidos", "description": "Consultas sobre status, prazos, atrasos e problemas na entrega de pedidos que requerem verificação de dados atualizados do sistema.", "total": 502, "pct": 86.3, "class": "Visualização"}, {"id": "tag1", "name": "Outros (long tail)", "description": "TAGs com volume baixo individual: Problemas CEP Entrega, Envio Full Preparação, Problemas Locker Correios, Status coleta retirada, Produtos em retorno, Nova etiqueta devolução, Acompanhar Status Solicitações, Reports e XMLs.... Mistura FAQ-resolvíveis com casos pontuais.", "total": 38, "pct": 6.7, "class": "Conteúdo"}, {"id": "tag2", "name": "Gestão de Estoque e Divergências", "description": "Procedimentos para resolver divergências, avarias e inconsistências no estoque, incluindo recontagens, cancelamentos e correções de inventário.", "total": 12, "pct": 2.1, "class": "Edição"}, {"id": "tag3", "name": "Problemas com entregas", "description": "Questões sobre produtos danificados, itens faltantes, errados ou atrasos na entrega de kits mensais.", "total": 11, "pct": 1.9, "class": "Conteúdo"}, {"id": "tag4", "name": "Prazos de Remoção", "description": "Perguntas sobre prazos e processos relacionados à remoção de produtos, distrato e encerramento de operações.", "total": 10, "pct": 1.7, "class": "Conteúdo"}, {"id": "tag5", "name": "Gestão de Notas Fiscais", "description": "Solicitações de correções, trocas e ajustes em notas fiscais já emitidas ou em processo de emissão.", "total": 9, "pct": 1.5, "class": "Edição"}], "total": 582, "tetos": {"Conservador": 63.3, "Realista": 76.8, "Otimista": 86.2}, "retencao": {"Conservador": {"Conteúdo": 1.0, "Edição": 0.4, "Visualização": 0.6, "Escalonado N3": 0.0}, "Realista": {"Conteúdo": 1.0, "Edição": 0.55, "Visualização": 0.75, "Escalonado N3": 0.0}, "Otimista": {"Conteúdo": 1.0, "Edição": 0.75, "Visualização": 0.85, "Escalonado N3": 0.0}}, "pricing_tiers": [[4999, 3.89], [9999, 3.68], [24999, 3.31], [49999, 2.61], [1000000000, 2.42]]}, "MX": {"macros": [{"id": "tag0", "name": "Rastreamento e Entrega", "description": "Consultas sobre status de rastreamento, problemas na entrega e verificação de pacotes ou cartões.", "total": 1377, "pct": 70.3, "class": "Visualização"}, {"id": "tag1", "name": "Problemas de entrega", "description": "Consultas sobre status de entrega, localização de pacotes e problemas quando encomendas aparecem como entregues mas não foram recebidas pelo destinatário.", "total": 348, "pct": 17.8, "class": "Visualização"}, {"id": "tag2", "name": "Outros (long tail)", "description": "TAGs com volume baixo individual: Localização e prazos de entrega, Consulta Status Pedido, Problemas com transportadora, Gestão de Pedidos e Entregas, Problemas de sincronização, Consulta de Estoque, Verificação de Status, Modificação de pedidos.... Mistura FAQ-resolvíveis com casos pontuais.", "total": 85, "pct": 5.8, "class": "Conteúdo"}, {"id": "tag3", "name": "Rastreamento de Pedidos", "description": "Consultas sobre status, localização e informações de entrega de pacotes usando número de rastreamento.", "total": 53, "pct": 2.7, "class": "Visualização"}, {"id": "tag4", "name": "Status Entrega Cartão", "description": "Consultas sobre rastreamento, status de entrega e localização de cartões Plata solicitados pelos clientes.", "total": 43, "pct": 2.2, "class": "Visualização"}, {"id": "tag5", "name": "Chamadas perdidas empresa", "description": "Dúvidas sobre o que fazer ao receber chamadas perdidas da empresa e como proceder para retornar o contato.", "total": 24, "pct": 1.2, "class": "Conteúdo"}, {"id": "tag6", "name": "Status e Urgência de Entrega", "description": "Consultas sobre status atual de pedidos e solicitações para agilizar ou alterar prazos de entrega.", "total": 8, "pct": 0.4, "class": "Visualização"}, {"id": "tag7", "name": "Divergências de Pedidos", "description": "Procedimentos para resolver discrepâncias entre produtos pedidos e recebidos, incluindo quantidades incorretas, produtos diferentes ou entregas incompletas.", "total": 7, "pct": 0.4, "class": "Conteúdo"}, {"id": "tag8", "name": "Cancelamento de pedidos", "description": "Perguntas sobre como cancelar pedidos, cartões, contas ou reclamações que requerem alteração de status no sistema.", "total": 7, "pct": 0.4, "class": "Edição"}, {"id": "tag9", "name": "Reagendamento de Inventário", "description": "Solicitações para reagendar, priorizar ou modificar agendamentos de recebimento de inventário e consultas sobre processos de entrega.", "total": 7, "pct": 0.4, "class": "Edição"}], "total": 1959, "tetos": {"Conservador": 62.2, "Realista": 76.3, "Otimista": 85.8}, "retencao": {"Conservador": {"Conteúdo": 1.0, "Edição": 0.4, "Visualização": 0.6, "Escalonado N3": 0.0}, "Realista": {"Conteúdo": 1.0, "Edição": 0.55, "Visualização": 0.75, "Escalonado N3": 0.0}, "Otimista": {"Conteúdo": 1.0, "Edição": 0.75, "Visualização": 0.85, "Escalonado N3": 0.0}}, "pricing_tiers": [[4999, 3.89], [9999, 3.68], [24999, 3.31], [49999, 2.61], [1000000000, 2.42]]}, "Consolidado": {"macros": [{"id": "mx_tag0", "name": "Rastreamento e Entrega", "description": "Consultas sobre status de rastreamento, problemas na entrega e verificação de pacotes ou cartões.", "total": 1377, "pct": 54.2, "class": "Visualização", "country": "MX"}, {"id": "mx_tag1", "name": "Problemas de entrega", "description": "Consultas sobre status de entrega, localização de pacotes e problemas quando encomendas aparecem como entregues mas não foram recebidas pelo destinatário.", "total": 348, "pct": 13.7, "class": "Visualização", "country": "MX"}, {"id": "mx_tag2", "name": "Outros (long tail)", "description": "TAGs com volume baixo individual: Localização e prazos de entrega, Consulta Status Pedido, Problemas com transportadora, Gestão de Pedidos e Entregas, Problemas de sincronização, Consulta de Estoque, Verificação de Status, Modificação de pedidos.... Mistura FAQ-resolvíveis com casos pontuais.", "total": 85, "pct": 3.3, "class": "Conteúdo", "country": "MX"}, {"id": "mx_tag3", "name": "Rastreamento de Pedidos", "description": "Consultas sobre status, localização e informações de entrega de pacotes usando número de rastreamento.", "total": 53, "pct": 2.1, "class": "Visualização", "country": "MX"}, {"id": "mx_tag4", "name": "Status Entrega Cartão", "description": "Consultas sobre rastreamento, status de entrega e localização de cartões Plata solicitados pelos clientes.", "total": 43, "pct": 1.7, "class": "Visualização", "country": "MX"}, {"id": "mx_tag5", "name": "Chamadas perdidas empresa", "description": "Dúvidas sobre o que fazer ao receber chamadas perdidas da empresa e como proceder para retornar o contato.", "total": 24, "pct": 0.9, "class": "Conteúdo", "country": "MX"}, {"id": "mx_tag6", "name": "Status e Urgência de Entrega", "description": "Consultas sobre status atual de pedidos e solicitações para agilizar ou alterar prazos de entrega.", "total": 8, "pct": 0.3, "class": "Visualização", "country": "MX"}, {"id": "mx_tag7", "name": "Divergências de Pedidos", "description": "Procedimentos para resolver discrepâncias entre produtos pedidos e recebidos, incluindo quantidades incorretas, produtos diferentes ou entregas incompletas.", "total": 7, "pct": 0.3, "class": "Conteúdo", "country": "MX"}, {"id": "mx_tag8", "name": "Cancelamento de pedidos", "description": "Perguntas sobre como cancelar pedidos, cartões, contas ou reclamações que requerem alteração de status no sistema.", "total": 7, "pct": 0.3, "class": "Edição", "country": "MX"}, {"id": "mx_tag9", "name": "Reagendamento de Inventário", "description": "Solicitações para reagendar, priorizar ou modificar agendamentos de recebimento de inventário e consultas sobre processos de entrega.", "total": 7, "pct": 0.3, "class": "Edição", "country": "MX"}, {"id": "br_tag0", "name": "Acompanhamento de pedidos", "description": "Consultas sobre status, prazos, atrasos e problemas na entrega de pedidos que requerem verificação de dados atualizados do sistema.", "total": 502, "pct": 19.8, "class": "Visualização", "country": "BR"}, {"id": "br_tag1", "name": "Outros (long tail)", "description": "TAGs com volume baixo individual: Problemas CEP Entrega, Envio Full Preparação, Problemas Locker Correios, Status coleta retirada, Produtos em retorno, Nova etiqueta devolução, Acompanhar Status Solicitações, Reports e XMLs.... Mistura FAQ-resolvíveis com casos pontuais.", "total": 38, "pct": 1.5, "class": "Conteúdo", "country": "BR"}, {"id": "br_tag2", "name": "Gestão de Estoque e Divergências", "description": "Procedimentos para resolver divergências, avarias e inconsistências no estoque, incluindo recontagens, cancelamentos e correções de inventário.", "total": 12, "pct": 0.5, "class": "Edição", "country": "BR"}, {"id": "br_tag3", "name": "Problemas com entregas", "description": "Questões sobre produtos danificados, itens faltantes, errados ou atrasos na entrega de kits mensais.", "total": 11, "pct": 0.4, "class": "Conteúdo", "country": "BR"}, {"id": "br_tag4", "name": "Prazos de Remoção", "description": "Perguntas sobre prazos e processos relacionados à remoção de produtos, distrato e encerramento de operações.", "total": 10, "pct": 0.4, "class": "Conteúdo", "country": "BR"}, {"id": "br_tag5", "name": "Gestão de Notas Fiscais", "description": "Solicitações de correções, trocas e ajustes em notas fiscais já emitidas ou em processo de emissão.", "total": 9, "pct": 0.4, "class": "Edição", "country": "BR"}], "total": 2541, "tetos": {"Conservador": 62.5, "Realista": 76.4, "Otimista": 85.9}, "retencao": {"Conservador": {"Conteúdo": 1.0, "Edição": 0.4, "Visualização": 0.6, "Escalonado N3": 0.0}, "Realista": {"Conteúdo": 1.0, "Edição": 0.55, "Visualização": 0.75, "Escalonado N3": 0.0}, "Otimista": {"Conteúdo": 1.0, "Edição": 0.75, "Visualização": 0.85, "Escalonado N3": 0.0}}, "pricing_tiers": [[4999, 3.89], [9999, 3.68], [24999, 3.31], [49999, 2.61], [1000000000, 2.42]]}, "pricing_tiers": [[4999, 3.89], [9999, 3.68], [24999, 3.31], [49999, 2.61], [1000000000, 2.42]]}</script>
+<script>
+const UNIFIED = JSON.parse(document.getElementById('data').textContent);
+let CURRENT_COUNTRY = 'BR';
+let DATA = UNIFIED[CURRENT_COUNTRY];
+let TETOS = DATA.retencao;
+let TETO_POND = DATA.tetos;
+let currentScenario = 'Realista';
+let op = { ttr:24, trt:48, csat:80, vol:1500 };
+let roiPeriod = 'mes';
+
+let CSTATE = {};
+function initCSTATE() {
+  CSTATE = {};
+  DATA.macros.forEach(m => {
+    CSTATE[m.id] = {
+      cls: m.class,
+      include: m.class !== 'Escalonado N3',
+      ret: m.class === 'Conteúdo' ? 100 : (m.class === 'Edição' ? 55 : (m.class === 'Visualização' ? 75 : 0))
+    };
+  });
+}
+initCSTATE();
+
+
+
+// === Country toggle support ===
+function classColor(cls) {
+  return {'Conteúdo':'#0741dd','Edição':'#FF8C42','Visualização':'#3B82F6','Escalonado N3':'#8B5CF6'}[cls] || '#6B7280';
+}
+function classSlug(cls) {
+  return {'Conteúdo':'conteudo','Edição':'edicao','Visualização':'visualizacao','Escalonado N3':'escalonado-n3'}[cls] || 'outro';
+}
+function classDefaultRet(cls) {
+  return cls === 'Conteúdo' ? 100 : (cls === 'Edição' ? 55 : (cls === 'Visualização' ? 75 : 0));
+}
+
+function renderMacros() {
+  const container = document.getElementById('comp-bar-rows-container');
+  if (!container) return;
+  const total = DATA.total;
+  const maxTotal = Math.max(...DATA.macros.map(x => x.total));
+  const showCustomize = (currentScenario === 'Customizado');
+  let html = '';
+  DATA.macros.forEach(m => {
+    const widthPct = (m.total / maxTotal * 100).toFixed(1);
+    const pctTot = (m.total / total * 100).toFixed(1);
+    const color = classColor(m.class);
+    const slug = classSlug(m.class);
+    const st = CSTATE[m.id] || {cls: m.class, include: m.class !== 'Escalonado N3', ret: classDefaultRet(m.class)};
+    const countryFlag = m.country ? (m.country === 'BR' ? '🇧🇷 ' : (m.country === 'MX' ? '🇲🇽 ' : '')) : '';
+    html += `
+<div class="bar-row" data-id="${m.id}" data-class="${m.class}" data-total="${m.total}">
+<div class="bar-label">
+<span class="name">${countryFlag}${escapeHtml(m.name)}</span>
+<span class="desc">${escapeHtml(m.description || '')}</span>
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:${widthPct}%;background:${color}"><span>${m.total} tickets</span></div></div>
+<div class="bar-pct">${pctTot}%</div>
+<div class="bar-tag ${slug}">${m.class}</div>
+<div class="bar-customize" style="display:${showCustomize ? 'flex' : 'none'}">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ${st.include ? 'checked' : ''}><span></span></label>
+<select data-action="cls" title="Classe">
+${['Conteúdo','Edição','Visualização','Escalonado N3'].map(c => `<option value="${c}" ${c===st.cls?'selected':''}>${c}</option>`).join('')}
+</select>
+<input type="range" min="0" max="100" step="5" value="${st.ret}" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="${m.id}-pct">${st.ret}%</span>
+</div>
+</div>
+</div>`;
+  });
+  container.innerHTML = html;
+  bindBarRowEvents();
+}
+
+function escapeHtml(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function bindBarRowEvents() {
+  document.querySelectorAll('.bar-row').forEach(row => {
+    const id = row.dataset.id;
+    const incEl = row.querySelector('input[data-action="include"]');
+    const clsEl = row.querySelector('select[data-action="cls"]');
+    const retEl = row.querySelector('input[data-action="ret"]');
+    const pctEl = row.querySelector('.ret-pct');
+    if (!incEl) return;
+    if (CSTATE[id]) CSTATE[id].include = incEl.checked;
+    pctEl.textContent = retEl.value + '%';
+    function onChange() {
+      CSTATE[id].include = incEl.checked;
+      CSTATE[id].cls = clsEl.value;
+      CSTATE[id].ret = parseInt(retEl.value);
+      row.classList.toggle('excluded', !incEl.checked);
+      pctEl.textContent = retEl.value + '%';
+      if (currentScenario === 'Customizado') {
+        const teto = computeCustomTeto();
+        const heroEl = document.getElementById('hero-teto');
+        const liveEl = document.getElementById('live-teto');
+        if (heroEl) heroEl.textContent = Math.round(teto) + '%';
+        if (liveEl) liveEl.textContent = Math.round(teto) + '%';
+        const liveDelta = document.getElementById('live-delta');
+        if (liveDelta) {
+          const d = teto - TETO_POND['Realista'];
+          liveDelta.textContent = (d>=0?'+':'') + d.toFixed(1) + 'pp vs. Realista padrão';
+        }
+        updateDistribution(); renderImpact(); renderROI();
+      }
+    }
+    incEl.addEventListener('change', onChange);
+    clsEl.addEventListener('change', () => {
+      retEl.value = classDefaultRet(clsEl.value);
+      onChange();
+    });
+    retEl.addEventListener('input', onChange);
+  });
+}
+
+const COUNTRY_META = {
+  'BR': {flag: '🇧🇷', name: 'Cubbo BR', tickets: 582, channel: 'Email B2B'},
+  'MX': {flag: '🇲🇽', name: 'Cubbo MX', tickets: 1959, channel: 'WhatsApp B2C'},
+  'Consolidado': {flag: '🌎', name: 'BR + MX Consolidado', tickets: 2541, channel: 'Email + WhatsApp'}
+};
+
+function setCountry(name) {
+  CURRENT_COUNTRY = name;
+  DATA = UNIFIED[name];
+  const auditNote = document.getElementById('audit-country-note');
+  if (auditNote) auditNote.style.display = (name === 'BR' ? 'none' : 'block');
+  TETOS = DATA.retencao;
+  TETO_POND = DATA.tetos;
+  initCSTATE();
+  // Update country pills
+  document.querySelectorAll('.country-pill').forEach(el => el.classList.toggle('active', el.dataset.country === name));
+  // Update page title fields
+  const meta = COUNTRY_META[name];
+  const subtitleEl = document.getElementById('main-subtitle');
+  if (subtitleEl) subtitleEl.textContent = `${meta.tickets.toLocaleString('pt-BR')} conversas analisadas · ${DATA.macros.length} macro-temas consolidados · 13 mar – 12 mai 2026 (60 dias)`;
+  const titleEl = document.getElementById('main-title');
+  if (titleEl) titleEl.textContent = `Diagnóstico Comercial — ${meta.name}`;
+  const headerBadge = document.querySelector('.header-badge');
+  if (headerBadge) headerBadge.textContent = `Diagnóstico Comercial · ${meta.tickets.toLocaleString('pt-BR')} conversas`;
+  const card2 = document.getElementById('card-tickets-total');
+  if (card2) card2.textContent = meta.tickets.toLocaleString('pt-BR');
+  const card2sub = document.getElementById('card-tickets-sub');
+  if (card2sub) card2sub.textContent = `${DATA.macros.length} temas · canal ${meta.channel}`;
+  renderMacros();
+  setHeroScenario(currentScenario);
+}
+
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'impacto') renderImpact();
+}
+
+function computeCustomTeto() {
+  let s = 0;
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    if (st.include) s += m.total * st.ret / 100;
+  });
+  return s / DATA.total * 100;
+}
+
+function updateDistribution() {
+  const dist = {'Conteúdo':0, 'Edição':0, 'Visualização':0, 'Escalonado N3':0};
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    dist[st.cls] = (dist[st.cls] || 0) + m.total;
+  });
+  const total = DATA.total;
+  const conPct = dist['Conteúdo'] / total * 100;
+  const conN = dist['Conteúdo'];
+  const ediN = dist['Edição']; const ediPct = ediN / total * 100;
+  const vizN = dist['Visualização']; const vizPct = vizN / total * 100;
+  const n3N = dist['Escalonado N3'];
+  const n3Pct = n3N / total * 100;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('card-cont-pct', Math.round(conPct) + '%');
+  set('card-cont-n', conN.toLocaleString('pt-BR'));
+  set('card-edi-pct', Math.round(ediPct) + '%');
+  set('card-edi-n', ediN.toLocaleString('pt-BR'));
+  set('card-viz-pct', Math.round(vizPct) + '%');
+  set('card-viz-n', vizN.toLocaleString('pt-BR'));
+  set('card-n3-pct', n3Pct.toFixed(1) + '%');
+  set('card-n3-n', n3N.toLocaleString('pt-BR'));
+  ['card-cont-pct','card-edi-pct','card-viz-pct','card-n3-pct'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.transition = 'transform 0.18s';
+      el.style.transform = 'scale(1.06)';
+      setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+    }
+  });
+}
+
+function setHeroScenario(name) {
+  document.querySelectorAll('.sc-sel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sel-'+name).classList.add('active');
+  currentScenario = name;
+  let teto = (name === 'Customizado') ? computeCustomTeto() : TETO_POND[name];
+  document.getElementById('hero-teto').textContent = Math.round(teto) + '%';
+  document.getElementById('hero-teto-sub').textContent = 'Cenário ' + name;
+  const liveEl = document.getElementById('live-teto');
+  if (liveEl) liveEl.textContent = Math.round(teto) + '%';
+  const liveDelta = document.getElementById('live-delta');
+  if (liveDelta) {
+    const realTeto = TETO_POND['Realista'];
+    const d = teto - realTeto;
+    const sign = d >= 0 ? '+' : '';
+    liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+  }
+  updateDistribution();
+  renderImpact();
+  renderROI();
+}
+
+function setCompMode(mode, btn) {
+  document.querySelectorAll('#composicao .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const show = (mode === 'custom');
+  document.querySelectorAll('.bar-customize').forEach(el => el.style.display = show ? 'flex' : 'none');
+  document.getElementById('comp-live-banner').style.display = show ? 'block' : 'none';
+  if (show) { currentScenario = 'Customizado'; setHeroScenario('Customizado'); }
+}
+
+document.querySelectorAll('.bar-row').forEach(row => {
+  const id = row.dataset.id;
+  const incEl = row.querySelector('input[data-action="include"]');
+  const clsEl = row.querySelector('select[data-action="cls"]');
+  const retEl = row.querySelector('input[data-action="ret"]');
+  const pctEl = row.querySelector('.ret-pct');
+  if (!incEl) return;
+  if (CSTATE[id].cls === 'Escalonado N3') incEl.checked = false;
+  pctEl.textContent = retEl.value + '%';
+  function onChange() {
+    CSTATE[id].include = incEl.checked;
+    CSTATE[id].cls = clsEl.value;
+    CSTATE[id].ret = parseInt(retEl.value);
+    row.classList.toggle('excluded', !incEl.checked);
+    pctEl.textContent = retEl.value + '%';
+    if (currentScenario === 'Customizado') {
+      const teto = computeCustomTeto();
+      const heroEl = document.getElementById('hero-teto');
+      const liveEl = document.getElementById('live-teto');
+      const liveDelta = document.getElementById('live-delta');
+      if (heroEl) {
+        heroEl.textContent = Math.round(teto) + '%';
+        heroEl.style.transition = 'transform 0.18s';
+        heroEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { heroEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveEl) {
+        liveEl.textContent = Math.round(teto) + '%';
+        liveEl.style.transition = 'transform 0.18s';
+        liveEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { liveEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveDelta) {
+        const realTeto = TETO_POND['Realista'];
+        const d = teto - realTeto;
+        const sign = d >= 0 ? '+' : '';
+        liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+      }
+      updateDistribution();
+      renderImpact();
+      renderROI();
+    }
+  }
+  incEl.addEventListener('change', onChange);
+  clsEl.addEventListener('change', () => {
+    const def = clsEl.value === 'Conteúdo' ? 100 : (clsEl.value === 'Edição' ? 55 : (clsEl.value === 'Visualização' ? 75 : 0));
+    retEl.value = def;
+    onChange();
+  });
+  retEl.addEventListener('input', onChange);
+});
+
+function fmt(n) { return n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+function fmtBR(n) { return 'R$ ' + n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+
+function changeOp(key, d) {
+  const limits = { ttr:[1,48], trt:[2,168], csat:[10,100], vol:[200,100000] };
+  op[key] = Math.max(limits[key][0], Math.min(limits[key][1], op[key]+d));
+  renderImpact();
+}
+
+function getCurrentTeto() {
+  return (currentScenario === 'Customizado') ? computeCustomTeto() : TETO_POND[currentScenario];
+}
+
+function renderImpact() {
+  const teto = getCurrentTeto() / 100;
+  const iaVol = Math.round(op.vol * teto);
+  const human = op.vol - iaVol;
+  const trtIA = Math.max(1, Math.round(op.trt * 0.35));
+  const csatIA = Math.min(98, Math.round(op.csat * 1.18));
+  const pctFree = Math.round((iaVol / op.vol) * 100);
+  document.getElementById('op-ttr').textContent = op.ttr;
+  document.getElementById('op-trt').textContent = op.trt;
+  document.getElementById('op-csat').textContent = op.csat;
+  document.getElementById('op-vol').textContent = fmt(op.vol);
+  const mg = document.getElementById('metricsGrid');
+  if (mg) mg.innerHTML = `
+    <div class="impact-card highlight">
+      <div class="impact-label">⚡ Tempo de 1ª resposta</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.ttr}h</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">&lt;5min</div><div class="impact-sub">Com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ ${Math.round(op.ttr*60/5)}× mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">🕐 Tempo de resolução</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.trt}h</div><div class="impact-sub">Hoje (média)</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${trtIA}h</div><div class="impact-sub">Tickets automatizados</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ 65% mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">😊 CSAT estimado</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.csat}%</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${csatIA}%</div><div class="impact-sub">Projeção com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↑ +${csatIA - op.csat}pp de satisfação</span></div>
+    </div>
+    <div class="impact-card highlight">
+      <div class="impact-label">🤖 Tickets resolvidos pela ClaudIA</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">0</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${fmt(iaVol)}</div><div class="impact-sub">Por mês</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">${pctFree}% do volume total</span></div>
+    </div>`;
+  const sg = document.getElementById('scaleGrid');
+  if (sg) sg.innerHTML = `
+    <div class="scale-card"><div class="scale-val">+50%</div><div class="scale-label">${fmt(Math.round(op.vol*1.5))} tickets/mês<br>sem novo headcount</div></div>
+    <div class="scale-card featured"><div class="scale-val">2×</div><div class="scale-label">${fmt(op.vol*2)} tickets/mês<br>mesma equipe</div></div>
+    <div class="scale-card"><div class="scale-val">3×</div><div class="scale-label">${fmt(op.vol*3)} tickets/mês<br>com pequeno reforço</div></div>`;
+  const tg = document.getElementById('timeGrid');
+  if (tg) tg.innerHTML = `
+    <div class="time-card"><div class="time-icon">⏱️</div><div class="time-title">${fmt(Math.round(pctFree * op.vol * 0.05))}h liberadas/mês</div><div class="time-desc">Horas que o time para de gastar em tickets repetitivos e usa em casos complexos.</div></div>
+    <div class="time-card"><div class="time-icon">🎯</div><div class="time-title">Foco no que importa</div><div class="time-desc">Os ${fmt(human)} tickets humanos/mês recebem atenção total — casos complexos e exceções.</div></div>
+    <div class="time-card"><div class="time-icon">📈</div><div class="time-title">Escala sem contratação</div><div class="time-desc">Crescimento absorvido pela ClaudIA — equipe atual suporta múltiplos do volume sem novo headcount.</div></div>`;
+}
+
+function setImpactMode(mode, btn) {
+  document.querySelectorAll('#impacto .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('impact-qual').style.display = (mode === 'qual') ? '' : 'none';
+  document.getElementById('impact-roi').style.display = (mode === 'roi') ? '' : 'none';
+  if (mode === 'roi') renderROI();
+}
+
+function priceForVolume(v) {
+  for (const [cap, p] of DATA.pricing_tiers) { if (v <= cap) return p; }
+  return DATA.pricing_tiers[DATA.pricing_tiers.length-1][1];
+}
+
+let priceManuallySet = false;
+function renderROI() {
+  const teto = getCurrentTeto();
+  const vol = parseInt(document.getElementById('roi-vol').value) || 0;
+  const setup = parseFloat(document.getElementById('roi-setup').value) || 0;
+  const priceEl = document.getElementById('roi-price');
+  if (!priceManuallySet) priceEl.value = priceForVolume(vol).toFixed(2);
+  const price = parseFloat(priceEl.value) || 0;
+  const resolvidos = vol * teto / 100;
+  const residual = vol - resolvidos;
+  const custoVar = resolvidos * price;
+  const mult = roiPeriod === 'ano' ? 12 : 1;
+  document.getElementById('roi-teto').value = Math.round(teto) + '% (' + currentScenario + ')';
+  document.getElementById('roi-resolvidos').textContent = fmt(resolvidos*mult);
+  document.getElementById('roi-custo').textContent = fmtBR(custoVar*mult);
+  const cpt = resolvidos > 0 ? (custoVar + setup/12) / resolvidos : 0;
+  document.getElementById('roi-cpt').textContent = fmtBR(cpt);
+  document.getElementById('roi-residual').textContent = fmt(residual*mult);
+}
+
+function setRoiPeriod(p, btn) {
+  document.querySelectorAll('.roi-period button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  roiPeriod = p;
+  renderROI();
+}
+
+document.getElementById('roi-vol').addEventListener('input', () => { priceManuallySet = false; renderROI(); });
+document.getElementById('roi-price').addEventListener('input', () => { priceManuallySet = true; renderROI(); });
+document.getElementById('roi-setup').addEventListener('input', renderROI);
+
+function filterAudit(filter, btn) {
+  document.querySelectorAll('#auditFilterBar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.ticket-card');
+  let visible = 0;
+  cards.forEach(card => {
+    let show = false;
+    if (filter === 'all') show = true;
+    else if (filter.startsWith('classif-')) show = card.dataset.classif === filter.replace('classif-','');
+    card.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('auditCount').textContent = visible + ' de ' + cards.length + ' exemplos';
+}
+
+renderImpact();
+renderROI();
+filterAudit('all', document.querySelector('#auditFilterBar .filter-btn'));
+renderMacros();
+updateDistribution();
+
+</script>
+</body>
+</html>
